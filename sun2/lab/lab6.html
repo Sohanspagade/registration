@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+          font-family: Arial, Helvetica, sans-serif;
+          height: 100vh;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+           justify-content: center;
+           margin: 0px;
+        }
+        h1{
+            text-align: center;
+        }
+        .calculater{
+             width: 400px;
+             min-height: 40vh;
+            align-items: center;
+            box-shadow: 0.4px 8px rgba(0,0,0,0.2);
+             border-radius: 10px;
+           border: 1px solid green;
+            display: flex;
+            text-align: center;
+            flex-direction: column;
+            justify-content: center;
+        }
+        button,select,input{
+            width: 90%;
+            margin: 10px 0px;
+            padding: 10px;
+            border-radius: 8px;
+            border:1px solid black;
+            
+            font-size:16px;
+            box-sizing:border-box;
+        }
+        .one{
+            background-color: black;
+            color: white;
+            width: 90%;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 20px;
+        }
+        button{
+            background-color: aqua;
+            color: black;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: box-shadow 0.35, transform 0.35;
+        }
+        #result.error { 
+background: #ffdddd; 
+border-color: #ff0000; 
+} 
+#result.success { 
+font-size: 17px; 
+font-weight: 500; 
+color: #000; 
+background: #6ef08d38; 
+border-color: #47e56d; 
+} 
+#result { 
+font-size: 18px; 
+color: #000000;
+border-radius: 8px; 
+background: #afffe2; 
+border: 1px solid #ccc; 
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+transition: opacity 0.5s, transform 0.5s; 
+opacity: 0; 
+transform: translateY(-20px); 
+} 
+#result.show { 
+cursor: not-allowed; 
+opacity: 1; 
+margin-top: 20px; 
+padding: 15px; 
+transform: translateY(0); 
+} 
+    </style>
+</head>
+<body>
+    <div class="calculater">
+        <div>
+           <h1 class="one">Simple calculater</h1>
+        </div>
+       
+        <form class="calculater-form">
+            <input type="number" id="num1" placeholder="enter the first number">
+            <input type="number" id="num2" placeholder="enter the second number">
+            <select id="operation">
+                 <option value="">select operation</option>
+                <option value="sum">Sum</option>
+                <option value="difference">difference</option>
+                <option value="product">product</option>
+                <option value="reminder">remainder</option>
+                <option value="quotient">quotient</option>
+                <option value="power">power</option>
+                <option value="squrt">square root</option>
+                <option value="square">square</option>
+            </select>
+            <button type="button" onclick="calculate()">calculate</button>
+        </form>
+        <div id="result"></div>
+    </div>
+</body>
+<script>
+function calculate(){
+    const num1=parseFloat(document.getElementById('num1').value);
+    const num2=parseFloat(document.getElementById('num2').value);
+    const operation=document.getElementById('operation').value;
+    let result='';
+    let resultClass='success';
+    if(isNaN(num1)||isNaN(num2)){
+        result='please enter the valid number';
+        resultClass='error';
+    }
+    else{
+        switch(operation){
+            case 'sum':
+                result=`sum:${num1+num2}`;
+                break;
+            case 'product':
+                result=`product:${num1*num2}`;
+                break;
+                case 'difference':
+                    result=`difference:${num1-num2}`;
+                    break;
+                    case 'remainder':
+                        result=`remainder:${num1%num2}`;
+                        break;
+                    case 'power':
+                                result=`power:${Math.pow(num1,num2)}`;
+                                break;
+                    case'quotient':
+                                if(num2===0){
+                                    result='cannot divide by zero';
+                                    resultClass='error';
+                                }
+                                else{
+                                    result=`quotient:${num1/num2}`;
+                                }
+                                break;
+
+
+        }
+    }
+    const resultDiv=document.getElementById('result');
+    resultDiv.innerHTML=result;
+    resultDiv.classList.remove('show','error','success');
+    resultDiv.classList.add(resultClass,'show');
+}
+</script>
+</html>

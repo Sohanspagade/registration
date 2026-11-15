@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       body{
+        font-family: Arial, Helvetica, sans-serif;
+        
+       }
+       table{
+        width: 80%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        border: black;
+       }
+       Th,td{
+         border:1px solid #ddd;
+         padding: 8px;
+         text-align: center;
+       }
+       th{
+        background-color: rgb(132, 132, 233);
+        color: wheat;
+       }
+       tr:nth-child(even){
+        background-color: bisque;
+       }
+       tr:nth-child(odd){
+        background-color: white;
+       }
+       .highlight{
+        color: pink;
+        background-color:white;
+       }
+      .three{
+        background-color: bisque;
+        font-weight: bold;
+      }
+      .one{
+        background-color: rgb(5, 170, 247);
+        font-weight: bold;
+      }
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center;">Class Time Table </h1>
+    <table>
+        <thead >
+            <tr>
+                <th>Day/Time</th>
+                <th>9:00-10:00</th>
+                <th>10:00-11:00</th>
+                <th>Tea Break</th>
+                <th>11:15-12:15</th>
+                <th>12:15-1:15</th>
+                <th>Lunch Break</th>
+                <th>2:15-3:15</th>
+                <th>3:15-4:15</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Monday</td>
+            <td>maths</td>
+            <td>english</td>
+            <td rowspan="6" class="highlight">tea break</td>
+            <td class="one">elective</td>
+            <td class="one" >elective</td>
+            <td rowspan="6" class="highlight">break</td>
+            <td>history</td>
+            <td>physcial education</td>
+        </tr>
+        <tr>
+            <td>Tuesday</td>
+            <td>usp</td>
+            <td>rm&ipr</td>
+            <td>se&pm</td>
+            <td>toc</td>
+            <td>skill lab</td>
+            <td>Skill lab</td>
+        </tr>
+         <tr>
+            <td>Wednesday</td>
+            <td>usp</td>
+            <td>rm&ipr</td>
+            <td>se&pm</td>
+            <td>toc</td>
+            <td>skill lab</td>
+            <td>Skill lab</td>
+        </tr>
+           <tr>
+            <td>Thursday</td>
+            <td>usp</td>
+            <td>rm&ipr</td>
+            <td>se&pm</td>
+            <td>toc</td>
+            <td>skill lab</td>
+            <td>Skill lab</td>
+        </tr>
+        <tr>
+            <td>Friday</td>
+            <td>usp</td>
+            <td>rm&ipr</td>
+            <td>se&pm</td>
+            <td>toc</td>
+            <td>skill lab</td>
+            <td>Skill lab</td>
+        </tr>
+         
+        </tbody>
+         <tfoot >
+         <tr >
+            <td colspan="9" class="three">End of Timetable</td> 
+         </tr>
+          </tfoot>
+    </table>
+</body>
+</html>

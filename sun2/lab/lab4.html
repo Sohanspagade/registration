@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    *{
+        margin: 0px;
+        padding: 0px;
+    }
+    body{
+        min-height: 100vh;
+        padding: 20px ;
+        font-family: Arial, Helvetica, sans-serif;
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        margin: 0px;
+        background-color: #f0f4f8;
+    }
+    .container{
+        width: 100%;
+        max-width: 600px;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .one{
+        display: flex;
+        width: 350px;
+        flex-direction: column;
+        margin-bottom:10px;
+        gap: 5px;
+    }
+    h2{
+        text-align: center;
+    }
+    label{
+        font-size: 14px;
+        color: #555;
+    }
+    .button{
+     height: 30px;
+     width: 200px;
+     border-radius: 10px;
+     display: flex;
+     gap: 20px;
+     text-align: center;
+     
+    }
+    .sc{
+    background-color: green;
+    padding: 5px;
+    border-radius: 4px;
+    transform: scale(1.22);
+    }
+    .th{
+        background-color: red;
+        padding: 5px;
+    border-radius: 4px;
+    transform: scale(1.22);
+    }
+</style>
+</head>
+<body>
+    <div class="ones">
+        
+        <form class="container">
+            <h2>Registration From</h2>
+            <div class="one">
+                <label for="firstname">First name</label>
+                <input type="text" id="firstname" name="firstname " >
+            </div>
+            <div class="one">
+                <label for="lastname">Last name</label>
+                <input type="text" id="lastname" name="lastname">
+            </div>
+            <div class="one">
+                <label for="email">Email:
+                    Dept of cse web lab
+                </label>
+                <input type="text" id="Email" name="Email">
+            </div>
+            <div class="one">
+                <label for="password">Password</label>
+                <input type="text" id="password" name="Password">
+            </div>
+            <div class="one">
+                <label for="Dateofbirth">Date of Birth</label>
+                <input type="text" id="dateofbirth" name="dateofbirth">
+            </div>
+            <div class="one">
+                <label >Gender</label>
+                <div>
+                    <input type="radio" id="male" name="male" value="male">
+                    <label for="male">Male</label>
+                    <input type="radio" id="Female" name="female" value="female">
+                    <label for="male">Female</label>
+                </div>
+            </div>
+            <div class="one"> 
+            <label for="country">Country:</label> 
+            <select id="country" name="country"> 
+            <option value="usa">USA</option> 
+            <option value="canada">Canada</option> 
+            <option value="uk">UK</option> 
+            <option value="india">India</option> 
+            </select> 
+            </div> 
+            <div class="one"> 
+            <label for="bio">Bio:</label> 
+            <textarea id="bio" name="bio" rows="4"></textarea> 
+            </div>
+            <div >
+                <div class="button">
+                    <button class="sc">Register</button>
+                 <button class="th">Reset</button>
+                </div>
+                
+            </div>
+            
+        </form>
+    </div>
+    
+</body>
+</html>
